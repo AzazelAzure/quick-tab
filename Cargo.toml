@@ -1,0 +1,9 @@
+[package]
+name = "quick_tab"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+clap = "4.6.10"
+rson_rs = "0.3.0"
+serde = "1.0.230"
