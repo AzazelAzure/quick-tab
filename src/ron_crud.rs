@@ -11,14 +11,6 @@ pub fn make_new_tab_dir() -> std::io::Result<()> {
     std::fs::create_dir_all(get_filepath())
 }
 
-pub fn make_new_tab_file()-> Result<(), Box<dyn Error>>{
-    let file_name = get_filepath().join("tab.ron");
-    let backup = file_name.join(".bak");
-    let _file = std::fs::File::create(file_name)?;
-    let _bk_file = std::fs::File::create(backup)?;
-    Ok(())
-}
-
 pub fn read_file() -> Result<Tab, Box<dyn Error>> {
     let file_name = get_filepath().join("tab.ron");
     let file = std::fs::read_to_string(file_name)?;
@@ -27,15 +19,13 @@ pub fn read_file() -> Result<Tab, Box<dyn Error>> {
 
 pub fn write_file(contents: String) -> std::io::Result<()>{
     let file_name = get_filepath().join("tab.ron");
-    let backup = file_name.join(".bak");
-    let temp = file_name.join(".tmp");
-    if let Err(e) = std::fs::copy(&file_name, &backup){
-        Err(e)
-    } else if let Err(e) = std::fs::write(&temp, contents){
-        Err(e)
-    } else {
-        std::fs::rename(&temp, &file_name)
+    let backup = get_filepath().join("tab.bak");
+    let temp = get_filepath().join("tab.tmp");
+    if let Ok(true) = file_name.try_exists(){
+        std::fs::copy(&file_name, &backup)?;
     }
+    std::fs::write(&temp, contents)?;
+    std::fs::rename(&temp, &file_name)
 }
 
 pub fn remove_file() -> std::io::Result<()>{

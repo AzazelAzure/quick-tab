@@ -16,10 +16,6 @@ fn init_tab(){
         eprintln!("Could not make new tab directory: {e}");
         std::process::exit(1);
     }
-    if let Err(e) = ron_crud::make_new_tab_file(){
-        eprintln!("Could not make new tab file: {e}");
-        std::process::exit(1);
-    }
     let create_tab = Tab{
         inventory: HashMap::new(),
         activetab: HashMap::new(),
