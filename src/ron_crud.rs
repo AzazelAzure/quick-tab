@@ -1,5 +1,3 @@
-use ron::{from_str, to_string};
-use std::fs::{create_dir_all, File};
 use std::path::PathBuf;
 use crate::Tab;
 
@@ -17,13 +15,13 @@ pub fn make_new_tab_dir() -> std::io::Result<()> {
 
 pub fn make_new_tab_file(){
     let file_name = get_filepath().join("tab.ron");
-    let mut file = std::fs::File::create(file_name);
+    let _file = std::fs::File::create(file_name);
 }
 
 pub fn read_file() -> Tab {
     let file_name = get_filepath().join("tab.ron");
     let file = std::fs::read_to_string(file_name).expect("FILE NOT FOUND");
-    let mut contents = ron::from_str(&file).unwrap();
+    let contents = ron::from_str(&file).unwrap();
     contents
 }
 
