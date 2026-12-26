@@ -5,5 +5,5 @@ edition = "2024"
 
 [dependencies]
 clap = "4.6.10"
-rson_rs = "0.3.0"
-serde = "1.0.230"
+ron = "0.12.3"
+serde = { version = "1.0.230", features = ["derive"] }

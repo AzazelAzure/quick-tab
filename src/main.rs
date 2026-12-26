@@ -1,15 +1,36 @@
 use clap::{Arg, ArgAction, Command, Parser, value_parser};
-use rson_rs::{from_str, to_string_compact, to_string_pretty};
+use ron::{from_str, to_string};
 use serde::{Deserialize, Serialize};
+use std::collections::HashMap;
+mod ron_crud;
 fn start_prog() -> Command {
     let prog =
         Command::new("quick_tab").arg(Arg::new("test").short('t').help("test to show function"));
     prog
 }
-
-fn add_item(name:String, price: u16) {
-    // TODO: Flesh this out with rson_rs handling
+#[derive(Serialize, Deserialize)]
+pub struct Tab{
+    inventory: HashMap<String, u16>,
+    activetab: HashMap<String, u16>,
+    validated: bool,
 }
+
+fn add_item(name: &String, price: u16) {
+    // TODO: Flesh this out with rson_rs handling
+    let mut current = ron_crud::read_file();
+    let exists = current.inventory.contains_key(name);
+    if !exists{
+        current.inventory.insert(name.to_string(), price);
+    }
+    let added = ron::to_string(&current).expect("Failed to convert");
+    ron_crud::write_file(added);
+}
+
+fn pay_tab() {}
+
+fn add_tab(name: &String, amount: u16) {}
+
+fn print_total(_breakdown: bool) {}
 
 fn main() {
     let mut run = start_prog();
@@ -60,21 +81,21 @@ fn main() {
     match matches.subcommand() {
         Some(("additem", sub)) => {
             let name = sub.get_one::<String>("name").expect("name is required");
-            let price = *sub.get_one::<u16>("price").expect("price is required");
-            add_item(name, price);
+            let price = sub.get_one::<u16>("price").expect("price is required");
+            add_item(name, *price);
         }
         Some(("pay", sub)) => {
             pay_tab();
         }
         Some(("addtab", sub)) => {
             let name = sub.get_one::<String>("item").expect("item is required");
-            let amount = *sub.get_one::<u16>("amount");
-            add_tab(name, amount);
+            let amount = sub.get_one::<u16>("amount").expect("amount is required");
+            add_tab(name, *amount);
         }
         Some(("total", sub)) => {
-            breakdown = get_flag("breakdown");
+            let breakdown = sub.get_flag("breakdown");
             print_total(breakdown);
         }
-        _ => error!("No arguments passed properly"),
+        _ => eprintln!("No arguments passed properly"),
     }
 }
