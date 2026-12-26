@@ -3,9 +3,7 @@ use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 mod ron_crud;
 fn start_prog() -> Command {
-    let prog =
-        Command::new("quick_tab").arg(Arg::new("test").short('t').help("test to show function"));
-    prog
+    Command::new("quick_tab").arg(Arg::new("test").short('t').help("test to show function"))
 }
 #[derive(Serialize, Deserialize)]
 pub struct Tab{
@@ -66,7 +64,7 @@ fn print_total(breakdown: bool) {
         }
     }
     let mut total: u16 = 0;
-    for (_name, amount) in &current.activetab{
+    for amount in current.activetab.values(){
         total += amount;
     }
     println!("total: {total}\n");
